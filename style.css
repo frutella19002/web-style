@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, #222 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, #1a1a1a 0%, transparent 40%),
+        linear-gradient(45deg, #111 25%, #1c1c1c 25%, #1c1c1c 50%, #111 50%, #111 75%, #1c1c1c 75%);
+    background-size: 200px 200px;
+    animation: carbonMove 6s linear infinite;
+    overflow-x: hidden;
+}
+
+@keyframes carbonMove {
+    0% { background-position: 0 0 }
+    100% { background-position: 200px 200px }
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+header {
+    background: black;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 24px;
+    color: #ffb300;
+    cursor: pointer;
+}
+
+.logo:hover .wrench {
+    animation: wrenchJump .6s;
+}
+
+@keyframes wrenchJump {
+    0% { transform: translateY(0) rotate(0) }
+    40% { transform: translateY(-8px) rotate(90deg) }
+    70% { transform: translateY(-4px) rotate(180deg) }
+    100% { transform: translateY(0) rotate(360deg) }
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.call-btn {
+    background: #ffb300;
+    color: black;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.burger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 80px 0;
+    align-items: center;
+}
+
+.hero-text { flex: 1; }
+.hero h1 { font-size: 44px; margin-bottom: 20px; }
+.hero p { margin-bottom: 25px; opacity: .8; }
+.hero-buttons { display: flex; gap: 20px; }
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-primary { background: #ffb300; color: black; }
+.btn-secondary { border: 2px solid #ffb300; color: #ffb300; }
+
+.hero-photo {
+    flex: 1;
+    height: 520px;
+    background: #333;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SERVICES */
+.services { padding: 70px 0; }
+.services h2 { text-align: center; margin-bottom: 40px; }
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: #1a1a1a;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.6);
+}
+
+.service-card i { font-size: 30px; color: #ffb300; margin-bottom: 10px; }
+.price { margin-top: 10px; color: #ffb300; font-weight: bold; }
+
+.service-card:nth-child(1) { grid-column: 1/3 }
+.service-card:nth-child(2) { grid-column: 3/5 }
+.service-card:nth-child(3) { grid-column: 5/7 }
+.service-card:nth-child(4) { grid-column: 2/4 }
+.service-card:nth-child(5) { grid-column: 4/6 }
+
+.pension-badge {
+    position: fixed;
+    top: 120px;
+    left: 0;
+    background: #ffb300;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 0 10px 10px 0;
+    font-weight: bold;
+    z-index: 999;
+}
+
+/* EXPERIENCE */
+.experience { padding: 80px 0; display: flex; flex-wrap: wrap; gap: 40px; }
+.exp-text { flex: 2; line-height: 1.7; opacity: .9; }
+.counter { font-size: 30px; color: #ffb300; margin-top: 20px; }
+
+/* MAP */
+#map { width: 100%; height: 320px; border-radius: 10px; margin-top: 20px; }
+
+/* REVIEWS */
+.reviews { padding: 70px 0; }
+.reviews-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.reviews-grid::-webkit-scrollbar { height: 8px; }
+.reviews-grid::-webkit-scrollbar-thumb { background: #ffb300; border-radius: 10px; }
+
+.review { min-width: 260px; background: #1a1a1a; padding: 20px; border-radius: 10px; }
+.review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.avatar { width: 40px; height: 40px; background: #555; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+.average-rating { text-align: center; margin-bottom: 25px; font-size: 20px; color: #ffb300; }
+.stars span { font-size: 24px; cursor: pointer; color: #555; transition: .3s; }
+.stars span.active { color: #ffb300; animation: starPulse 1s infinite alternate; }
+
+@keyframes starPulse {
+    from { transform: scale(1) }
+    to { transform: scale(1.2) }
+}
+
+.review-form { margin-top: 30px; display: flex; flex-direction: column; gap: 10px; }
+.review-form input, .review-form textarea { padding: 10px; border: none; border-radius: 6px; background: #333; color: white; }
+.review-form button { padding: 10px; border: none; background: #ffb300; font-weight: bold; cursor: pointer; }
+
+/* CHAT */
+.chat-icon { position: fixed; right: 20px; bottom: 20px; font-size: 28px; background: #ffb300; color: black; padding: 12px; border-radius: 50%; cursor: pointer; z-index: 1001; }
+.chat { position: fixed; right: 20px; bottom: 80px; width: 260px; background: #1a1a1a; border-radius: 10px; overflow: hidden; transform: scale(0); transition: .3s; z-index: 1001; }
+.chat.open { transform: scale(1); }
+.chat-header { background: #ffb300; color: black; padding: 8px; font-weight: bold; }
+.chat-body { height: 150px; overflow: auto; padding: 10px; font-size: 14px; }
+.chat input { width: 100%; padding: 8px; border: none; background: #333; color: white; }
+.chat button { width: 100%; padding: 8px; border: none; background: #ffb300; cursor: pointer; }
+
+#sparks { position: fixed; bottom: 0; left: 0; width: 100%; height: 200px; pointer-events: none; }
+
+footer { text-align: center; padding: 30px; background: black; margin-top: 40px; }
+
+/* MOBILE */
+@media(max-width: 768px) {
+    nav ul { display: none; flex-direction: column; background: black; position: absolute; top: 60px; width: 100%; left: 0; padding: 20px; }
+    nav ul.active { display: flex; }
+    .burger { display: block; }
+    .hero { flex-direction: column; text-align: center; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { grid-column: auto !important; }
+}

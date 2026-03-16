@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автомеханик Алекс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="pension-badge">👴 Пенсионерам -15%</div>
+
+<header>
+    <div class="container nav">
+        <div class="logo">
+            <i class="fas fa-wrench wrench"></i> Дядя Алекс
+        </div>
+        <nav>
+            <ul id="menu">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+            </ul>
+        </nav>
+        <a class="call-btn" href="tel:+79991234567">+7 999 123-45-67</a>
+        <div class="burger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<section class="hero container">
+    <div class="hero-text">
+        <h1>Чиню машины так, будто они мои</h1>
+        <p>25 лет опыта честного ремонта. Работаю без лишних замен и навязанных услуг.</p>
+        <div class="hero-buttons">
+            <a class="btn btn-primary" href="tel:+79991234567">Позвонить</a>
+            <a class="btn btn-secondary" href="#services">Услуги</a>
+        </div>
+    </div>
+    <img class="hero-photo" src="images/Алекс.jpg" alt="">
+</section>
+
+<section class="services container" id="services">
+    <h2>Услуги</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <i class="fas fa-oil-can"></i>
+            <h3>Замена масла</h3>
+            <p>Замена моторного масла и фильтров с проверкой состояния двигателя.</p>
+            <div class="price">1000 ₽</div>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-car-battery"></i>
+            <h3>Диагностика</h3>
+            <p>Компьютерная диагностика всех систем автомобиля.</p>
+            <div class="price">1500 ₽</div>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-cogs"></i>
+            <h3>Ремонт двигателя</h3>
+            <p>От устранения мелких неисправностей до капитального ремонта.</p>
+            <div class="price">5000 ₽</div>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-car"></i>
+            <h3>Подвеска</h3>
+            <p>Замена стоек, рычагов, амортизаторов и элементов подвески.</p>
+            <div class="price">2000 ₽</div>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-spray-can"></i>
+            <h3>Покраска</h3>
+            <p>Локальная и полная покраска кузова автомобиля.</p>
+            <div class="price">7000 ₽</div>
+        </div>
+    </div>
+</section>
+
+<section class="experience container">
+    <div class="exp-text">
+        <h2>Опыт и фишки мастера</h2>
+        <p>Дядя Алекс — автомеханик старой школы. За более чем 25 лет работы через его руки прошли тысячи автомобилей разных марок.</p>
+        <p>Главная особенность его работы — честный подход. Он не меняет детали просто ради заработка.</p>
+        <div class="counter">
+            <span id="carCount">0</span> машин отремонтировано
+        </div>
+    </div>
+</section>
+
+<section class="map-section container">
+    <div id="map"></div>
+</section>
+
+<section class="reviews container" id="reviews">
+    <h2>Отзывы</h2>
+    <div class="average-rating">Средняя оценка: <span id="avgRating">5</span> ⭐</div>
+    <div class="reviews-grid" id="reviewsList">
+        <div class="review">
+            <div class="review-header">
+                <div class="avatar"><i class="fa fa-user"></i></div>
+                <strong>Андрей</strong>
+            </div>
+            <p>Отличный мастер, быстро нашел проблему.</p>
+            <p>⭐⭐⭐⭐⭐</p>
+        </div>
+    </div>
+
+    <div class="review-form">
+        <input id="name" placeholder="Имя">
+        <textarea id="text" placeholder="Отзыв"></textarea>
+        <div class="stars">
+            <span data-rate="1">★</span>
+            <span data-rate="2">★</span>
+            <span data-rate="3">★</span>
+            <span data-rate="4">★</span>
+            <span data-rate="5">★</span>
+        </div>
+        <button onclick="addReview()">Добавить отзыв</button>
+    </div>
+</section>
+
+<footer>© 2026 Автомеханик Алекс</footer>
+
+<div class="chat-icon" onclick="toggleChat()">💬</div>
+<div class="chat">
+    <div class="chat-header">Поддержка</div>
+    <div class="chat-body" id="chatBody"></div>
+    <input id="chatInput" placeholder="Сообщение">
+    <button onclick="sendMsg()">Отправить</button>
+</div>
+
+<canvas id="sparks"></canvas>
+
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+<script src="script.js"></script>
+</body>
+</html>
